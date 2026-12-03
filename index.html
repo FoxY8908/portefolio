@@ -1,3 +1,4 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -119,7 +120,6 @@ section{padding:clamp(3rem,7vw,5.5rem) 0}
 h2{font-size:clamp(1.6rem,4vw,2.5rem);margin-bottom:2.2rem}
 .wrap{counter-reset:sec}
 section h2::before{counter-increment:sec;content:counter(sec,decimal-leading-zero);display:block;margin-bottom:.9rem;font:600 .78rem/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.18em;color:var(--mut)}
-#mentions h2::before{content:none}
 .skip{position:absolute;left:-999px;top:.8rem;z-index:300;background:var(--ink);color:#050505;padding:.6rem 1rem;border-radius:999px;font-weight:700;text-decoration:none}
 .skip:focus{left:.8rem}
 .sectlead{max-width:42rem;margin:-1.2rem 0 2rem;color:var(--mut)}
@@ -135,17 +135,6 @@ section h2::before{counter-increment:sec;content:counter(sec,decimal-leading-zer
 .tag{display:inline-block;margin-bottom:.8rem;font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:.2rem .7rem}
 .more{margin:1.8rem 0 0;color:var(--mut);max-width:42rem}
 .more strong{color:var(--ink)}
-
-/* Réalisations */
-.thumb{aspect-ratio:16/10;border:1px dashed var(--line);border-radius:.7rem;display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:.9rem;margin-bottom:1rem;overflow:hidden}
-.thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.quote{margin-top:1rem}
-.quote p{color:var(--ink);font-size:1.05rem}
-.quote p+p{margin-top:.5rem;color:var(--mut);font-size:.92rem}
-
-/* Tarifs */
-.price{font-family:"Arial Black",system-ui,sans-serif;font-size:1.5rem;margin:.5rem 0 .6rem;letter-spacing:-.02em}
-.price small{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:.85rem;font-weight:400;color:var(--mut);letter-spacing:0}
 
 /* FAQ */
 .faq{display:grid;gap:.8rem;max-width:46rem}
@@ -174,12 +163,6 @@ details.card[open]::details-content{block-size:auto;opacity:1}
 .contact h2{margin-bottom:1rem}
 .contact p{max-width:34rem;margin:0 auto 1.8rem;color:var(--mut)}
 .contact .row{justify-content:center;margin-top:0}
-
-/* Mentions légales */
-#mentions{padding-top:0}
-#mentions h2{font-size:1.1rem;margin-bottom:1rem}
-#mentions p{margin:0 0 .5rem;color:var(--mut);font-size:.92rem;max-width:46rem}
-#mentions strong{color:var(--ink)}
 
 footer{padding:3rem 0 2.5rem;color:var(--mut);font-size:.95rem;border-top:1px solid var(--line)}
 footer a{text-decoration:none;transition:color .35s var(--ease)}
@@ -220,8 +203,6 @@ footer a:hover{color:var(--ink)}
     <span class="pill" aria-hidden="true"></span>
     <a href="#services">Services</a>
     <a href="#ofm">OFM</a>
-    <a href="#realisations">Réalisations</a>
-    <a href="#tarifs">Tarifs</a>
     <a href="#equipe">L’équipe</a>
     <a href="#apropos">À propos</a>
     <a href="#contact">Contact</a>
@@ -235,7 +216,7 @@ footer a:hover{color:var(--ink)}
     <p class="lead">Un studio digital freelance qui crée des sites web, des bots Discord, des visuels et des vidéos sur mesure, pour les créateurs, les communautés et les petites entreprises.</p>
     <div class="row">
       <a class="btn" href="#contact">Demander un devis gratuit</a>
-      <a class="btn alt" href="#realisations">Voir nos réalisations</a>
+      <a class="btn alt" href="#services">Découvrir nos services</a>
     </div>
   </div>
   <div class="logobig" aria-hidden="true">
@@ -283,20 +264,6 @@ footer a:hover{color:var(--ink)}
   <div class="row"><a class="btn" href="#contact">Demander des informations</a></div>
 </section>
 
-<!-- RÉALISATIONS : remplace chaque .thumb par <div class="thumb"><img src="images/projet1.jpg" alt="Description"></div> -->
-<section id="realisations">
-  <h2>Réalisations</h2>
-  <p class="sectlead">Un aperçu de ce que nous avons conçu. Chaque projet répond à un besoin précis.</p>
-  <div class="grid">
-    <div class="card"><div class="thumb">Capture d’écran à ajouter</div><span class="tag">Web</span><h3>Nom du projet</h3><p>Une phrase sur le besoin du client et ce que vous avez livré.</p></div>
-    <div class="card"><div class="thumb">Capture d’écran à ajouter</div><span class="tag">Discord</span><h3>Nom du projet</h3><p>Une phrase sur le besoin du client et ce que vous avez livré.</p></div>
-    <div class="card"><div class="thumb">Image à ajouter</div><span class="tag">Design</span><h3>Nom du projet</h3><p>Une phrase sur le besoin du client et ce que vous avez livré.</p></div>
-    <div class="card"><div class="thumb">Image à ajouter</div><span class="tag">Vidéo</span><h3>Nom du projet</h3><p>Une phrase sur le besoin du client et ce que vous avez livré.</p></div>
-  </div>
-  <!-- Avis client : à garder seulement quand tu en as un vrai, sinon supprime ce bloc -->
-  <div class="card quote"><p>« Ici, un avis client réel, court et précis. »</p><p>Prénom, projet réalisé</p></div>
-</section>
-
 <!-- DÉROULÉ -->
 <section id="deroule">
   <h2>Comment ça se passe</h2>
@@ -307,19 +274,6 @@ footer a:hover{color:var(--ink)}
     <div class="card"><span class="tag">Étape 3</span><h3>Réalisation</h3><p>Nous créons ton projet et te montrons l’avancement régulièrement.</p></div>
     <div class="card"><span class="tag">Étape 4</span><h3>Livraison</h3><p>Tu valides, nous ajustons si besoin, puis nous livrons et t’accompagnons.</p></div>
   </div>
-</section>
-
-<!-- TARIFS : prix de base à ajuster selon vos besoins -->
-<section id="tarifs">
-  <h2>Tarifs</h2>
-  <p class="sectlead">Nos tarifs sont en cours de définition. Le prix de chaque projet est confirmé dans un devis gratuit et sans engagement.</p>
-  <div class="grid">
-    <div class="card"><h3>Sites web et boutiques</h3><div class="price">Tarif à définir</div><p>Site vitrine ou portfolio, adapté au mobile.</p></div>
-    <div class="card"><h3>Bots et serveurs Discord</h3><div class="price">Tarif à définir</div><p>Bot sur mesure et configuration de serveur.</p></div>
-    <div class="card"><h3>Graphisme et identité visuelle</h3><div class="price">Tarif à définir</div><p>Logo, bannières et déclinaisons pour tes réseaux.</p></div>
-    <div class="card"><h3>Montage vidéo</h3><div class="price">Tarif à définir</div><p>Vidéo ou format court, selon la durée et le style.</p></div>
-  </div>
-  <p class="more">Les tarifs et conditions seront précisés prochainement. En attendant, demande un devis gratuit.</p>
 </section>
 
 <section id="equipe">
@@ -374,14 +328,6 @@ footer a:hover{color:var(--ink)}
   </div>
 </section>
 
-<!-- MENTIONS LÉGALES : à compléter quand votre statut est défini -->
-<section id="mentions">
-  <h2>Mentions légales</h2>
-  <p><strong>Éditeur :</strong> Digital Studio – [nom du responsable ou de la structure], [statut : auto-entrepreneur, association, société], SIRET : [numéro].</p>
-  <p><strong>Contact :</strong> DigitalStudio.fr@proton.me</p>
-  <p><strong>Hébergement :</strong> GitHub Pages – GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
-</section>
-
 <footer>
   <div class="foot-grid">
     <div>
@@ -392,8 +338,6 @@ footer a:hover{color:var(--ink)}
       <h4>Navigation</h4>
       <ul>
         <li><a href="#services">Services</a></li>
-        <li><a href="#realisations">Réalisations</a></li>
-        <li><a href="#tarifs">Tarifs</a></li>
         <li><a href="#equipe">L’équipe</a></li>
       </ul>
     </div>
@@ -407,7 +351,6 @@ footer a:hover{color:var(--ink)}
   </div>
   <div class="foot-bottom">
     <span>© 2026 Digital Studio</span>
-    <a href="#mentions">Mentions légales</a>
   </div>
 </footer>
 
@@ -580,3 +523,5 @@ footer a:hover{color:var(--ink)}
 </script>
 </body>
 </html>
+
+</body></html>

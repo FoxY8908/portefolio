@@ -1,4 +1,3 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -166,14 +165,6 @@ section h2::before{counter-increment:sec;content:counter(sec,decimal-leading-zer
 .more{margin:1.8rem 0 0;color:var(--mut);max-width:42rem}
 .more strong{color:var(--ink)}
 
-/* Tarifs */
-.price{font-family:"Arial Black",system-ui,sans-serif;font-size:1.9rem;line-height:1;letter-spacing:-.02em;margin:.7rem 0 .2rem}
-.price small{display:block;font:400 .8rem/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:0;color:var(--mut);margin-bottom:.4rem}
-.incl{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.5rem;font-size:.95rem;color:var(--mut)}
-.incl li{position:relative;padding-left:1.3rem}
-.incl li::before{content:"";position:absolute;left:0;top:.72em;width:.55rem;height:1px;background:var(--ink)}
-.incl li strong{color:var(--ink);font-weight:600}
-
 /* FAQ */
 .faq{display:grid;gap:.8rem;max-width:46rem}
 details.card{padding:0}
@@ -243,7 +234,6 @@ footer li a{display:inline-block;padding:.4rem 0}
   <nav id="nav" aria-label="Navigation principale">
     <span class="pill" aria-hidden="true"></span>
     <a href="#services">Services</a>
-    <a href="#tarifs">Tarifs</a>
     <a href="#equipe">L’équipe</a>
     <a href="#apropos">À propos</a>
     <a href="#contact">Contact</a>
@@ -302,58 +292,6 @@ footer li a{display:inline-block;padding:.4rem 0}
   </div>
 </section>
 
-<!-- TARIFS : prix de lancement à ajuster selon vos besoins -->
-<section id="tarifs">
-  <h2>Tarifs</h2>
-  <p class="sectlead">Voici nos prix de lancement. Le montant exact dépend de ton projet et il est toujours confirmé dans un devis, avant de commencer.</p>
-  <div class="grid">
-    <div class="card">
-      <span class="tag">Web</span>
-      <h3>Sites web</h3>
-      <div class="price"><small>à partir de</small>250 €</div>
-      <ul class="incl">
-        <li>Site vitrine ou portfolio jusqu’à 3 pages</li>
-        <li>Adapté au mobile et à l’ordinateur</li>
-        <li>Mise en ligne comprise</li>
-        <li>Boutique en ligne : <strong>sur devis</strong></li>
-      </ul>
-    </div>
-    <div class="card">
-      <span class="tag">Discord</span>
-      <h3>Bots et serveurs Discord</h3>
-      <div class="price"><small>à partir de</small>50 €</div>
-      <ul class="incl">
-        <li>Bot avec commandes, modération ou tickets</li>
-        <li>Installation sur ton serveur</li>
-        <li>Configuration de serveur : <strong>dès 30 €</strong></li>
-        <li>Fonctions avancées : <strong>sur devis</strong></li>
-      </ul>
-    </div>
-    <div class="card">
-      <span class="tag">Design</span>
-      <h3>Graphisme et identité visuelle</h3>
-      <div class="price"><small>à partir de</small>80 €</div>
-      <ul class="incl">
-        <li>Logo avec 2 propositions</li>
-        <li>Fichiers prêts à l’emploi</li>
-        <li>Bannières et visuels : <strong>dès 20 €</strong></li>
-      </ul>
-    </div>
-    <div class="card">
-      <span class="tag">Vidéo</span>
-      <h3>Montage vidéo</h3>
-      <div class="price"><small>à partir de</small>80 €</div>
-      <ul class="incl">
-        <li>Vidéo jusqu’à 5 minutes</li>
-        <li>Musique libre de droits et effets sonores</li>
-        <li>Format court (Reels, Shorts) : <strong>dès 20 €</strong></li>
-        <li>Vidéo plus longue : <strong>selon la durée</strong></li>
-      </ul>
-    </div>
-  </div>
-  <p class="more"><strong>Pour tous les projets :</strong> devis gratuit, deux tours de retouches inclus, acompte de 50 % au lancement et solde à la livraison.</p>
-</section>
-
 <section id="equipe">
   <h2>Une équipe, plusieurs spécialités</h2>
   <p class="sectlead">Chez Digital Studio, les projets sont réalisés en interne. Chacun apporte ses compétences et sa spécialité, et nous avançons ensemble pour donner forme à tes idées.</p>
@@ -389,11 +327,11 @@ footer li a{display:inline-block;padding:.4rem 0}
 <section id="faq">
   <h2>Questions fréquentes</h2>
   <div class="faq">
-    <details class="card"><summary>Combien coûte un projet ?</summary><p>Nos prix démarrent à 50 € pour un bot Discord, 80 € pour un logo ou un montage vidéo et 250 € pour un site web. Le prix exact est confirmé dans le devis.</p></details>
+    <details class="card"><summary>Combien coûte un projet ?</summary><p>Cela dépend de ton projet : nous nous adaptons à ton besoin et à ton budget. Tu décris ce que tu veux et nous te proposons un prix clair dans un devis gratuit, avant de commencer.</p></details>
     <details class="card"><summary>Combien de temps prend un projet ?</summary><p>Cela dépend de la taille du projet. Nous te donnons un délai précis dans le devis, avant de commencer.</p></details>
     <details class="card"><summary>Le devis est-il gratuit ?</summary><p>Oui, l’échange et le devis sont gratuits et sans engagement.</p></details>
-    <details class="card"><summary>Puis-je demander des modifications ?</summary><p>Oui, deux tours de retouches sont inclus pour que le résultat te convienne. Les suivants sont facturés à part.</p></details>
-    <details class="card"><summary>Comment se passe le paiement ?</summary><p>Un acompte de 50 % au lancement, puis le solde à la livraison. Les modalités exactes sont indiquées dans le devis.</p></details>
+    <details class="card"><summary>Puis-je demander des modifications ?</summary><p>Oui, des retours sont inclus pour que le résultat te convienne. Le nombre est précisé dans le devis.</p></details>
+    <details class="card"><summary>Comment se passe le paiement ?</summary><p>Les modalités de paiement (acompte, solde) sont indiquées dans le devis, avant le début du projet.</p></details>
   </div>
 </section>
 
@@ -417,7 +355,6 @@ footer li a{display:inline-block;padding:.4rem 0}
       <h3>Navigation</h3>
       <ul>
         <li><a href="#services">Services</a></li>
-        <li><a href="#tarifs">Tarifs</a></li>
         <li><a href="#equipe">L’équipe</a></li>
       </ul>
     </div>
@@ -698,5 +635,3 @@ footer li a{display:inline-block;padding:.4rem 0}
 </script>
 </body>
 </html>
-
-</body></html>

@@ -5,10 +5,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Digital Studio – sites web, bots Discord et identité visuelle</title>
-<meta name="description" content="Digital Studio, studio freelance : création de sites web, bots Discord sur mesure, graphisme et montage vidéo. Devis gratuit, réponse sous 24 h.">
+<meta name="description" content="Digital Studio, studio freelance : création de sites web, bots Discord sur mesure, graphisme et montage vidéo.">
 <meta property="og:title" content="Digital Studio – sites web, bots Discord et identité visuelle">
 <meta property="og:description" content="Un studio freelance qui crée des sites, des bots Discord, des visuels et des vidéos sur mesure.">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Digital Studio">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#050505">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23050505'/%3E%3Cpath fill='%23F5F5F2' d='M28 24h22c15 0 25 11 25 26S65 76 50 76H36v-8l-8 8V24zm12 12v28h10c8.5 0 13-6 13-14s-4.5-14-13-14H40z'/%3E%3C/svg%3E">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.className+=" anim";</script>
@@ -20,27 +23,32 @@ html{scroll-behavior:smooth;scroll-padding-top:6rem;scrollbar-color:#2a2a2e #050
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;font:400 1.0625rem/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
 ::selection{background:#F5F5F2;color:#050505}
-.wrap{max-width:1100px;margin:0 auto;padding:0 clamp(1.25rem,5vw,3rem)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(45% 38% at 12% 4%,rgba(255,255,255,.07),transparent 70%),radial-gradient(40% 35% at 92% 22%,rgba(255,255,255,.05),transparent 70%),radial-gradient(50% 40% at 50% 100%,rgba(255,255,255,.04),transparent 70%)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(clamp(1.25rem,5vw,3rem),env(safe-area-inset-right)) 0 max(clamp(1.25rem,5vw,3rem),env(safe-area-inset-left));overflow-x:clip}
 a{color:inherit}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:4px}
+[tabindex="-1"]:focus{outline:none}
 h1,h2,h3{margin:0;line-height:1.08;letter-spacing:-.02em;font-weight:800;text-wrap:balance}
 h1,h2{font-family:"Arial Black",system-ui,sans-serif;text-transform:uppercase}
 
 /* ===== Barre de navigation en verre (style iOS) ===== */
 .top{
-  position:sticky;top:.9rem;z-index:100;margin-top:.9rem;
+  position:sticky;top:max(.9rem,env(safe-area-inset-top));z-index:100;margin-top:.9rem;
   display:flex;justify-content:space-between;align-items:center;gap:1rem;
   padding:.5rem .55rem .5rem 1rem;border-radius:999px;
-  background:linear-gradient(180deg,rgba(66,66,74,.58),rgba(25,25,29,.48));
+  background:linear-gradient(180deg,rgba(84,84,94,.52),rgba(30,30,36,.42));
   -webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);
   border:1px solid rgba(255,255,255,.28);
-  box-shadow:0 10px 30px rgba(0,0,0,.45),inset 0 1.5px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.12);
+  box-shadow:0 10px 30px rgba(0,0,0,.45),inset 1px 1.5px 0 rgba(255,255,255,.6),inset -1px -1px 0 rgba(255,255,255,.2),inset 0 0 18px rgba(255,255,255,.07);
   will-change:transform;
   transition:transform .85s var(--ease),opacity .5s var(--ease);
 }
 /* ombre renforcée quand on a défilé : seule son opacité s'anime (très léger) */
 .top::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:0 18px 50px rgba(0,0,0,.6);opacity:0;transition:opacity .6s var(--ease)}
 .top.scrolled::after{opacity:1}
+.glassclip{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
+.sheen{position:absolute;left:0;top:0;width:230px;height:100%;background:radial-gradient(closest-side,rgba(255,255,255,.24),rgba(255,255,255,0));opacity:0;transition:opacity .5s var(--ease);will-change:transform}
 /* reflet brillant sur le haut de la barre */
 .top::before{
   content:"";position:absolute;left:8%;right:8%;top:1px;height:46%;border-radius:999px;pointer-events:none;
@@ -49,19 +57,21 @@ h1,h2{font-family:"Arial Black",system-ui,sans-serif;text-transform:uppercase}
   mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);
 }
 /* en descendant, la barre se replie : seul un petit bout reste visible, un appui la rouvre */
-.top.hide{transform:translateY(calc(-100% + .7rem))}
+.top.hide{transform:translateY(calc(-100% + 1.2rem))}
 .top.hide>.brand,.top.hide>nav,.top.hide>.progress{opacity:0;pointer-events:none}
 .top>.brand,.top>nav,.top>.progress{transition:opacity .5s var(--ease)}
-.grip{position:absolute;left:0;right:0;bottom:0;height:1.6rem;border:0;background:none;padding:0;cursor:pointer;border-radius:0 0 999px 999px;pointer-events:none;opacity:0;transition:opacity .5s var(--ease)}
-.grip::after{content:"";position:absolute;left:50%;bottom:.5rem;width:2.8rem;height:4px;margin-left:-1.4rem;border-radius:4px;background:rgba(255,255,255,.7);box-shadow:0 1px 4px rgba(0,0,0,.5);transition:width .45s var(--ease),margin .45s var(--ease),background .3s var(--ease)}
+.grip{position:absolute;left:0;right:0;bottom:0;height:2.1rem;border:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent;background:none;padding:0;cursor:pointer;border-radius:0 0 999px 999px;pointer-events:none;opacity:0;transition:opacity .5s var(--ease)}
+.grip::after{content:"";position:absolute;left:50%;bottom:.7rem;width:2.8rem;height:4px;margin-left:-1.4rem;border-radius:4px;background:rgba(255,255,255,.7);box-shadow:0 1px 4px rgba(0,0,0,.5);transition:width .45s var(--ease),margin .45s var(--ease),background .3s var(--ease)}
 .top.hide .grip{opacity:1;pointer-events:auto}
-.top.hide .grip:hover::after{width:3.6rem;margin-left:-1.8rem;background:#fff}
-.brand{display:flex;align-items:center;gap:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;font-size:1rem;flex:none}
+@media(hover:hover){.top.hide .grip:hover::after{width:3.6rem;margin-left:-1.8rem;background:#fff}}
+.brand{position:relative;z-index:1;display:flex;align-items:center;gap:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;font-size:1rem;flex:none}
 .brand svg{width:2.2rem;height:2.2rem;display:block;border-radius:.6rem}
 .top nav{position:relative;display:flex;gap:.1rem;font-weight:600;font-size:.95rem;min-width:0;overflow-x:auto;scrollbar-width:none}
 .top nav::-webkit-scrollbar{display:none}
-.top nav a{position:relative;z-index:1;text-decoration:none;color:rgba(245,245,242,.85);text-shadow:0 1px 3px rgba(0,0,0,.6);padding:.5rem .9rem;border-radius:999px;white-space:nowrap;transition:color .4s var(--ease)}
-.top nav a:hover,.top nav a.active{color:var(--ink)}
+.top nav a{position:relative;z-index:1;text-decoration:none;color:rgba(245,245,242,.85);text-shadow:0 1px 3px rgba(0,0,0,.6);padding:.5rem .9rem;border-radius:999px;white-space:nowrap;transition:color .4s var(--ease),transform .4s var(--ease)}
+.top nav a.active{color:var(--ink)}
+@media(hover:hover){.top nav a:hover{color:var(--ink)}}
+.top nav a:active{transform:scale(.94)}
 .pill{
   position:absolute;top:0;left:0;height:100%;width:0;border-radius:999px;pointer-events:none;opacity:0;
   background:linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,.14));
@@ -74,21 +84,21 @@ h1,h2{font-family:"Arial Black",system-ui,sans-serif;text-transform:uppercase}
 @media(max-width:760px){
   .top{padding:.45rem .5rem .45rem .6rem;gap:.5rem}
   .brand .name{display:none}
-  .top nav{flex:1;justify-content:flex-start}
+  .top nav{flex:1;justify-content:flex-start;padding-right:1.6rem;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 1.8rem),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 1.8rem),transparent)}
 }
 
 /* ===== Hero ===== */
 .hero{position:relative;isolation:isolate;padding:clamp(3.5rem,10vw,7.5rem) 0 clamp(4rem,9vw,7rem);display:grid;gap:2.5rem;align-items:center}
 @media(min-width:820px){.hero{grid-template-columns:1.25fr .75fr}}
-.hero::before{content:"";position:absolute;z-index:-1;inset:-6rem -4rem auto -4rem;height:75%;pointer-events:none;
-  background:radial-gradient(55% 60% at 72% 35%,rgba(255,255,255,.075),transparent 70%)}
+.hero::before{content:"";position:absolute;z-index:-1;inset:-6rem 0 auto 0;height:75%;pointer-events:none;
+  background:radial-gradient(ellipse closest-side at 74% 40%,rgba(255,255,255,.085),transparent)}
 .anim .hero::before{animation:drift 16s ease-in-out infinite alternate;will-change:transform}
-@keyframes drift{from{transform:translate3d(-3%,0,0) scale(1)}to{transform:translate3d(4%,6%,0) scale(1.12)}}
+@keyframes drift{from{transform:translate3d(-2%,0,0)}to{transform:translate3d(2%,4%,0)}}
 .logobig{width:min(240px,52vw);margin:0 auto}
 .logobig svg{width:100%;height:auto;display:block;filter:drop-shadow(0 0 40px rgba(255,255,255,.08))}
 .anim .logobig svg{will-change:transform;animation:float 8s ease-in-out infinite;translate:var(--tx,0) var(--ty,0);transition:translate 1.2s var(--ease)}
 @keyframes float{50%{transform:translateY(-12px)}}
-.anim .logobig svg .cursor{animation:nudge 4.5s ease-in-out infinite}
+.anim .logobig svg .cursor{transform-box:fill-box;transform-origin:30% 30%;animation:nudge 4.5s ease-in-out infinite}
 @keyframes nudge{0%,100%{transform:translate(0,0)}45%{transform:translate(-3px,-3px)}60%{transform:translate(-3px,-3px) scale(.96)}}
 h1{font-size:clamp(2.6rem,9vw,6rem)}
 .dim{color:var(--mut)}
@@ -96,19 +106,40 @@ h1{font-size:clamp(2.6rem,9vw,6rem)}
 @keyframes shimmer{0%{background-position:130% 0}60%,100%{background-position:-40% 0}}
 .lead{max-width:34rem;margin:1.6rem 0 0;font-size:1.2rem;color:var(--mut)}
 .row{display:flex;gap:.9rem;flex-wrap:wrap;margin-top:2rem}
-.btn{position:relative;overflow:hidden;display:inline-block;padding:.9rem 1.5rem;border-radius:999px;font-weight:700;text-decoration:none;background:var(--ink);color:#050505;transition:transform .5s var(--ease),box-shadow .6s var(--ease)}
+.btn{position:relative;overflow:hidden;display:inline-block;padding:.9rem 1.5rem;border-radius:999px;font-weight:700;text-decoration:none;background:var(--ink);color:#050505;translate:var(--bx,0px) var(--by,0px);transition:transform .5s var(--ease),box-shadow .6s var(--ease),translate .5s var(--ease)}
 .btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(0,0,0,.14) 50%,transparent 70%);transform:translateX(-130%);transition:transform 1s var(--ease)}
-.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(255,255,255,.12)}
-.btn:hover::after{transform:translateX(130%)}
+@media(hover:hover){.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(255,255,255,.12)}.btn:hover::after{transform:translateX(130%)}}
 .btn.alt{background:none;color:var(--ink);border:1.5px solid var(--line)}
 .btn.alt::after{background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.14) 50%,transparent 70%)}
-.btn.alt:hover{border-color:var(--ink);box-shadow:none}
+@media(hover:hover){.btn.alt:hover{border-color:var(--ink);box-shadow:none}}
+
+/* Titre : chaque mot monte depuis un masque */
+.mask{display:inline-block;overflow:hidden;vertical-align:top;padding:.14em .04em .06em;margin:-.14em -.04em -.06em}
+.mask-in{display:inline-block}
+.anim .mask-in{transform:translateY(112%);animation:rise 1.25s var(--ease) var(--d,.1s) forwards}
+@keyframes rise{to{transform:none}}
+/* Titres de section : mots qui montent un à un */
+.anim .split .w{display:inline-block;overflow:hidden;vertical-align:top;padding:.16em .03em .08em;margin:-.16em -.03em -.08em}
+.anim .split .w>span{display:inline-block;transform:translateY(115%);transition:transform 1.15s var(--ease) calc(var(--i,0)*.07s)}
+.anim .split.in .w>span{transform:none}
+.anim .split::before{opacity:0;transition:opacity .9s var(--ease)}
+.anim .split.in::before{opacity:1}
+/* Le logo et le texte du haut s'estompent doucement en descendant (animation liée au défilement, sans JavaScript) */
+.par{width:100%}
+@supports (animation-timeline:scroll()){
+  .anim .par{animation:logoOut linear both;animation-timeline:scroll(root);animation-range:0 90vh}
+  .anim .herotext{animation:textOut linear both;animation-timeline:scroll(root);animation-range:0 60vh}
+}
+@keyframes logoOut{to{transform:translate3d(0,90px,0) scale(.9);opacity:.15}}
+@keyframes textOut{to{transform:translate3d(0,-36px,0);opacity:0}}
+/* Halo de lumière qui suit la souris (derrière la page, le verre de la barre le déforme) */
+.spot{position:fixed;left:0;top:0;width:620px;height:620px;margin:-310px 0 0 -310px;border-radius:50%;pointer-events:none;z-index:-1;opacity:0;background:radial-gradient(closest-side,rgba(255,255,255,.075),rgba(255,255,255,0));will-change:transform;transition:opacity .9s var(--ease)}
 
 /* Bandeau défilant */
 .marquee{overflow:hidden;border-block:1px solid var(--line);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 .track{display:flex;width:max-content;padding:1.1rem 0;will-change:transform}
 .anim .track{animation:marq 32s linear infinite}
-.marquee:hover .track{animation-play-state:paused}
+@media(hover:hover){.marquee:hover .track{animation-play-state:paused}}
 .track span{font-family:"Arial Black",system-ui,sans-serif;text-transform:uppercase;font-size:clamp(1rem,2.4vw,1.4rem);color:rgba(245,245,242,.38);white-space:nowrap;padding-right:3rem}
 .track span::after{content:"/";margin-left:3rem;color:rgba(245,245,242,.18)}
 @keyframes marq{to{transform:translateX(-50%)}}
@@ -125,25 +156,32 @@ section h2::before{counter-increment:sec;content:counter(sec,decimal-leading-zer
 .sectlead{max-width:42rem;margin:-1.2rem 0 2rem;color:var(--mut)}
 .grid{display:grid;gap:1rem}
 @media(min-width:720px){.grid{grid-template-columns:1fr 1fr}}
-.card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:1rem;padding:1.4rem 1.5rem;transition:border-color .6s var(--ease),transform .7s var(--ease)}
+.card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:1rem;padding:1.4rem 1.5rem;transition:border-color .6s var(--ease),transform .55s var(--ease)}
 .card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .7s var(--ease);
   background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.09),transparent 62%)}
-.card:hover{border-color:rgba(245,245,242,.4);transform:translateY(-3px)}
-.card:hover::before{opacity:1}
+@media(hover:hover){.card:hover{border-color:rgba(245,245,242,.4);transform:perspective(900px) translateY(-3px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}.card:hover::before{opacity:1}}
 .card h3{font-size:1.08rem;margin-bottom:.45rem}
 .card p{margin:0;color:var(--mut);font-size:.98rem}
 .tag{display:inline-block;margin-bottom:.8rem;font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:.2rem .7rem}
 .more{margin:1.8rem 0 0;color:var(--mut);max-width:42rem}
 .more strong{color:var(--ink)}
 
+/* Tarifs */
+.price{font-family:"Arial Black",system-ui,sans-serif;font-size:1.9rem;line-height:1;letter-spacing:-.02em;margin:.7rem 0 .2rem}
+.price small{display:block;font:400 .8rem/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:0;color:var(--mut);margin-bottom:.4rem}
+.incl{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.5rem;font-size:.95rem;color:var(--mut)}
+.incl li{position:relative;padding-left:1.3rem}
+.incl li::before{content:"";position:absolute;left:0;top:.72em;width:.55rem;height:1px;background:var(--ink)}
+.incl li strong{color:var(--ink);font-weight:600}
+
 /* FAQ */
 .faq{display:grid;gap:.8rem;max-width:46rem}
-details.card{padding:1.1rem 1.5rem}
-details.card summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+details.card{padding:0}
+details.card summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.1rem 1.5rem;min-height:3.4rem;border-radius:inherit}
 details.card summary::-webkit-details-marker{display:none}
 details.card summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--mut);transition:transform .6s var(--ease)}
 details[open].card summary::after{transform:rotate(45deg)}
-details.card p{margin-top:.7rem}
+details.card p{margin:0;padding:0 1.5rem 1.2rem}
 details.card{interpolate-size:allow-keywords}
 details.card::details-content{block-size:0;overflow:clip;opacity:0;transition:block-size .6s var(--ease),opacity .5s var(--ease),content-visibility .6s allow-discrete}
 details.card[open]::details-content{block-size:auto;opacity:1}
@@ -151,7 +189,7 @@ details.card[open]::details-content{block-size:auto;opacity:1}
 /* Pour qui */
 .audience{display:flex;flex-wrap:wrap;gap:.6rem;max-width:46rem}
 .audience span{border:1px solid var(--line);border-radius:999px;padding:.45rem 1rem;font-size:.95rem;color:var(--mut);transition:color .4s var(--ease),border-color .4s var(--ease),transform .5s var(--ease)}
-.audience span:hover{color:var(--ink);border-color:rgba(245,245,242,.4);transform:translateY(-2px)}
+@media(hover:hover){.audience span:hover{color:var(--ink);border-color:rgba(245,245,242,.4);transform:translateY(-2px)}}
 
 /* À propos */
 .about{max-width:42rem;color:var(--mut)}
@@ -164,15 +202,16 @@ details.card[open]::details-content{block-size:auto;opacity:1}
 .contact p{max-width:34rem;margin:0 auto 1.8rem;color:var(--mut)}
 .contact .row{justify-content:center;margin-top:0}
 
-footer{padding:3rem 0 2.5rem;color:var(--mut);font-size:.95rem;border-top:1px solid var(--line)}
+footer{padding:3rem 0 calc(2.5rem + env(safe-area-inset-bottom));color:var(--mut);font-size:.95rem;border-top:1px solid var(--line)}
 footer a{text-decoration:none;transition:color .35s var(--ease)}
-footer a:hover{color:var(--ink)}
+@media(hover:hover){footer a:hover{color:var(--ink)}}
 .foot-grid{display:grid;gap:2rem;grid-template-columns:1fr}
 @media(min-width:760px){.foot-grid{grid-template-columns:1.4fr 1fr 1fr}}
 .foot-brand{color:var(--ink);font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.7rem}
 .foot-grid p{margin:0;max-width:22rem}
-.foot-grid h4{margin:0 0 .8rem;color:var(--ink);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
-.foot-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
+.foot-grid h3{margin:0 0 .8rem;color:var(--ink);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
+.foot-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:.1rem}
+footer li a{display:inline-block;padding:.4rem 0}
 .foot-bottom{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid var(--line);font-size:.88rem}
 
 /* ===== Animations d'apparition (retirées automatiquement après) ===== */
@@ -181,14 +220,16 @@ footer a:hover{color:var(--ink)}
 .anim .rv.in{opacity:1;transform:none}
 @keyframes spin{to{transform:rotate(360deg)}}
 .anim .logobig svg .sparkle{transform-origin:88% 12%;animation:spin 14s linear infinite}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
 <a class="skip" href="#services">Aller au contenu</a>
+<div class="spot" aria-hidden="true"></div>
 <div class="wrap">
 
 <header class="top" id="top">
+  <span class="glassclip" aria-hidden="true"><i class="sheen"></i></span>
   <button class="grip" type="button" aria-label="Afficher le menu"></button>
   <a class="brand" href="#haut" aria-label="Digital Studio – accueil">
     <svg viewBox="0 0 100 100" role="img" aria-label="Logo Digital Studio">
@@ -202,7 +243,7 @@ footer a:hover{color:var(--ink)}
   <nav id="nav" aria-label="Navigation principale">
     <span class="pill" aria-hidden="true"></span>
     <a href="#services">Services</a>
-    <a href="#ofm">OFM</a>
+    <a href="#tarifs">Tarifs</a>
     <a href="#equipe">L’équipe</a>
     <a href="#apropos">À propos</a>
     <a href="#contact">Contact</a>
@@ -212,27 +253,27 @@ footer a:hover{color:var(--ink)}
 
 <div class="hero" id="haut">
   <div class="herotext">
-    <h1>Digital <span class="dim">Studio</span></h1>
+    <h1><span class="mask"><span class="mask-in" style="--d:.12s">Digital</span></span> <span class="mask"><span class="mask-in" style="--d:.28s"><span class="dim">Studio</span></span></span></h1>
     <p class="lead">Un studio digital freelance qui crée des sites web, des bots Discord, des visuels et des vidéos sur mesure, pour les créateurs, les communautés et les petites entreprises.</p>
     <div class="row">
       <a class="btn" href="#contact">Demander un devis gratuit</a>
       <a class="btn alt" href="#services">Découvrir nos services</a>
     </div>
   </div>
-  <div class="logobig" aria-hidden="true">
+  <div class="logobig" aria-hidden="true"><div class="par">
     <svg viewBox="0 0 100 100">
       <path fill="#F5F5F2" d="M14 20h32c20 0 34 14 34 34S66 88 46 88H28V78l-14 12V20zm16 14v38h14c12.5 0 19-8 19-19s-6.5-19-19-19H30z"/>
       <path class="cursor" fill="#F5F5F2" stroke="#050505" stroke-width="2.6" stroke-linejoin="round" paint-order="stroke" d="M48 62l35.1 12.2-15.5 5.4-6.1 15.5z"/>
       <path fill="#F5F5F2" class="sparkle" d="M88 2l3.4 9.6L101 15l-9.6 3.4L88 28l-3.4-9.6L75 15l9.6-3.4L88 2z"/>
     </svg>
-  </div>
+  </div></div>
 </div>
 
 <!-- Bandeau défilant : modifie les mots si besoin (garde les deux séries identiques) -->
 <div class="marquee" aria-hidden="true">
   <div class="track">
-    <span>Sites web</span><span>Bots Discord</span><span>Identité visuelle</span><span>Montage vidéo</span><span>OFM</span><span>Sur mesure</span>
-    <span>Sites web</span><span>Bots Discord</span><span>Identité visuelle</span><span>Montage vidéo</span><span>OFM</span><span>Sur mesure</span>
+    <span>Sites web</span><span>Bots Discord</span><span>Identité visuelle</span><span>Montage vidéo</span><span>Sur mesure</span>
+    <span>Sites web</span><span>Bots Discord</span><span>Identité visuelle</span><span>Montage vidéo</span><span>Sur mesure</span>
   </div>
 </div>
 
@@ -249,21 +290,6 @@ footer a:hover{color:var(--ink)}
   <p class="more"><strong>Aussi sur demande :</strong> développement de jeux, marketing et réseaux sociaux, automatisation et outils personnalisés.</p>
 </section>
 
-<!-- OFM DÉBUTANT : adapte le contenu à ce que vous proposez vraiment -->
-<section id="ofm">
-  <h2>Accompagnement OFM pour débutants</h2>
-  <p class="sectlead">Tu débutes sur une plateforme d’abonnement et tu ne sais pas par où commencer ? Nous t’aidons à lancer et organiser ton compte avec un accompagnement clair, étape par étape.</p>
-  <div class="grid">
-    <div class="card"><span class="tag">Lancement</span><h3>Création et configuration du compte</h3><p>Mise en place du profil, choix du positionnement et organisation de ton offre d’abonnement.</p></div>
-    <div class="card"><span class="tag">Image</span><h3>Identité et visuels</h3><p>Photo de profil, bannières et visuels cohérents pour que ton compte soit reconnaissable.</p></div>
-    <div class="card"><span class="tag">Visibilité</span><h3>Promotion et réseaux sociaux</h3><p>Stratégie de présence en ligne, calendrier de publications et formats courts pour te faire connaître.</p></div>
-    <div class="card"><span class="tag">Suivi</span><h3>Organisation et accompagnement</h3><p>Aide à la gestion des messages et des abonnés, suivi des statistiques et points réguliers avec toi.</p></div>
-  </div>
-  <!-- À VÉRIFIER : n'écris la phrase sur la propriété du compte que si c'est bien votre fonctionnement -->
-  <p class="more">Accompagnement réservé aux personnes majeures. Nous ne garantissons aucun revenu : les résultats dépendent de ton activité. Tu gardes la propriété de ton compte et de ton contenu. Les conditions et la rémunération sont définies ensemble avant de commencer.</p>
-  <div class="row"><a class="btn" href="#contact">Demander des informations</a></div>
-</section>
-
 <!-- DÉROULÉ -->
 <section id="deroule">
   <h2>Comment ça se passe</h2>
@@ -274,6 +300,58 @@ footer a:hover{color:var(--ink)}
     <div class="card"><span class="tag">Étape 3</span><h3>Réalisation</h3><p>Nous créons ton projet et te montrons l’avancement régulièrement.</p></div>
     <div class="card"><span class="tag">Étape 4</span><h3>Livraison</h3><p>Tu valides, nous ajustons si besoin, puis nous livrons et t’accompagnons.</p></div>
   </div>
+</section>
+
+<!-- TARIFS : prix de lancement à ajuster selon vos besoins -->
+<section id="tarifs">
+  <h2>Tarifs</h2>
+  <p class="sectlead">Voici nos prix de lancement. Le montant exact dépend de ton projet et il est toujours confirmé dans un devis, avant de commencer.</p>
+  <div class="grid">
+    <div class="card">
+      <span class="tag">Web</span>
+      <h3>Sites web</h3>
+      <div class="price"><small>à partir de</small>250 €</div>
+      <ul class="incl">
+        <li>Site vitrine ou portfolio jusqu’à 3 pages</li>
+        <li>Adapté au mobile et à l’ordinateur</li>
+        <li>Mise en ligne comprise</li>
+        <li>Boutique en ligne : <strong>sur devis</strong></li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag">Discord</span>
+      <h3>Bots et serveurs Discord</h3>
+      <div class="price"><small>à partir de</small>50 €</div>
+      <ul class="incl">
+        <li>Bot avec commandes, modération ou tickets</li>
+        <li>Installation sur ton serveur</li>
+        <li>Configuration de serveur : <strong>dès 30 €</strong></li>
+        <li>Fonctions avancées : <strong>sur devis</strong></li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag">Design</span>
+      <h3>Graphisme et identité visuelle</h3>
+      <div class="price"><small>à partir de</small>80 €</div>
+      <ul class="incl">
+        <li>Logo avec 2 propositions</li>
+        <li>Fichiers prêts à l’emploi</li>
+        <li>Bannières et visuels : <strong>dès 20 €</strong></li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag">Vidéo</span>
+      <h3>Montage vidéo</h3>
+      <div class="price"><small>à partir de</small>80 €</div>
+      <ul class="incl">
+        <li>Vidéo jusqu’à 5 minutes</li>
+        <li>Musique libre de droits et effets sonores</li>
+        <li>Format court (Reels, Shorts) : <strong>dès 20 €</strong></li>
+        <li>Vidéo plus longue : <strong>selon la durée</strong></li>
+      </ul>
+    </div>
+  </div>
+  <p class="more"><strong>Pour tous les projets :</strong> devis gratuit, deux tours de retouches inclus, acompte de 50 % au lancement et solde à la livraison.</p>
 </section>
 
 <section id="equipe">
@@ -311,10 +389,11 @@ footer a:hover{color:var(--ink)}
 <section id="faq">
   <h2>Questions fréquentes</h2>
   <div class="faq">
+    <details class="card"><summary>Combien coûte un projet ?</summary><p>Nos prix démarrent à 50 € pour un bot Discord, 80 € pour un logo ou un montage vidéo et 250 € pour un site web. Le prix exact est confirmé dans le devis.</p></details>
     <details class="card"><summary>Combien de temps prend un projet ?</summary><p>Cela dépend de la taille du projet. Nous te donnons un délai précis dans le devis, avant de commencer.</p></details>
     <details class="card"><summary>Le devis est-il gratuit ?</summary><p>Oui, l’échange et le devis sont gratuits et sans engagement.</p></details>
-    <details class="card"><summary>Puis-je demander des modifications ?</summary><p>Oui, plusieurs retours sont inclus pour que le résultat te convienne.</p></details>
-    <details class="card"><summary>Comment se passe le paiement ?</summary><p>Un acompte au lancement, puis le solde à la livraison. Les modalités exactes sont indiquées dans le devis.</p></details>
+    <details class="card"><summary>Puis-je demander des modifications ?</summary><p>Oui, deux tours de retouches sont inclus pour que le résultat te convienne. Les suivants sont facturés à part.</p></details>
+    <details class="card"><summary>Comment se passe le paiement ?</summary><p>Un acompte de 50 % au lancement, puis le solde à la livraison. Les modalités exactes sont indiquées dans le devis.</p></details>
   </div>
 </section>
 
@@ -335,14 +414,15 @@ footer a:hover{color:var(--ink)}
       <p>Studio digital freelance : sites web, bots Discord, identité visuelle et montage vidéo.</p>
     </div>
     <div>
-      <h4>Navigation</h4>
+      <h3>Navigation</h3>
       <ul>
         <li><a href="#services">Services</a></li>
+        <li><a href="#tarifs">Tarifs</a></li>
         <li><a href="#equipe">L’équipe</a></li>
       </ul>
     </div>
     <div>
-      <h4>Contact</h4>
+      <h3>Contact</h3>
       <ul>
         <li><a href="mailto:DigitalStudio.fr@proton.me">DigitalStudio.fr@proton.me</a></li>
         <li><a href="https://discord.gg/WhJCVZfYS" target="_blank" rel="noopener noreferrer">Discord</a></li>
@@ -362,9 +442,39 @@ footer a:hover{color:var(--ink)}
   var nav=document.getElementById("nav");
   var pill=nav.querySelector(".pill");
   var bar=header.querySelector(".progress i");
+  var anim=root.classList.contains("anim");
+  var fine=window.matchMedia("(pointer:fine)").matches;
+  var marqueeEl=document.querySelector(".marquee"), track=document.querySelector(".track");
+  var prevY=window.pageYOffset, mqRate=1, mqTarget=1, mqRaf=0, mqAnim=null;
+  /* le bandeau accélère quand on fait défiler la page, puis revient doucement à sa vitesse */
+  function mqTick(){
+    mqRaf=0;
+    mqRate+=(mqTarget-mqRate)*.1;
+    mqTarget+=(1-mqTarget)*.05;
+    if(!mqAnim&&track&&track.getAnimations){mqAnim=track.getAnimations()[0]||null;}
+    if(mqAnim){if(mqAnim.updatePlaybackRate)mqAnim.updatePlaybackRate(mqRate);else mqAnim.playbackRate=mqRate;}
+    if(Math.abs(mqRate-1)>.01||Math.abs(mqTarget-1)>.01){mqRaf=requestAnimationFrame(mqTick);}
+    else{mqRate=1;mqTarget=1;if(mqAnim){if(mqAnim.updatePlaybackRate)mqAnim.updatePlaybackRate(1);else mqAnim.playbackRate=1;}}
+  }
+  /* reflet de lumière qui suit le curseur sur la barre (ordinateur uniquement) */
+  var sheen=header.querySelector(".sheen");
+  if(sheen&&window.matchMedia("(pointer:fine)").matches){
+    var sx=0, sRaf=0;
+    header.addEventListener("pointermove",function(e){
+      sx=e.clientX;
+      if(sRaf)return;
+      sRaf=requestAnimationFrame(function(){
+        sRaf=0;
+        var r=header.getBoundingClientRect();
+        sheen.style.transform="translate3d("+(sx-r.left-115).toFixed(1)+"px,0,0)";
+        sheen.style.opacity="1";
+      });
+    },{passive:true});
+    header.addEventListener("pointerleave",function(){sheen.style.opacity="0";});
+  }
   var links=[].slice.call(nav.querySelectorAll("a"));
   var targets=links.map(function(a){return document.querySelector(a.getAttribute("href"));});
-  var last=-2, ticking=false, lastY=window.pageYOffset, lockUntil=0, tops=[], maxScroll=0, isScrolled=false;
+  var last=-2, ticking=false, lastY=window.pageYOffset, lockUntil=0, holdY=-1, tops=[], maxScroll=0, isScrolled=false;
   /* mesure une seule fois la position des sections (et à nouveau si la page change de taille) */
   function measure(){
     var y=window.pageYOffset;
@@ -378,6 +488,7 @@ footer a:hover{color:var(--ink)}
       e.preventDefault();
       header.classList.remove("hide");
       lastY=window.pageYOffset;
+      holdY=window.pageYOffset;
       lockUntil=Date.now()+900;
     }
   });
@@ -389,9 +500,15 @@ footer a:hover{color:var(--ink)}
   var scrolling=false, rafId=0;
   function easeIO(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;}
   function stopScroll(){scrolling=false;cancelAnimationFrame(rafId);}
-  function smoothTo(y){
+  function focusTarget(t){
+    if(!t)return;
+    if(!t.hasAttribute("tabindex"))t.setAttribute("tabindex","-1");
+    try{t.focus({preventScroll:true});}catch(e){}
+  }
+  function jump(v){try{window.scrollTo({top:v,behavior:"instant"});}catch(e){window.scrollTo(0,v);}}
+  function smoothTo(y,target){
     var start=window.pageYOffset, dist=y-start;
-    if(Math.abs(dist)<2)return;
+    if(Math.abs(dist)<2){focusTarget(target);return;}
     var dur=Math.min(1500,Math.max(700,Math.abs(dist)*.5)), t0=null;
     lockUntil=Date.now()+dur+250;
     stopScroll(); scrolling=true;
@@ -399,8 +516,8 @@ footer a:hover{color:var(--ink)}
       if(!scrolling)return;
       if(t0===null)t0=t;
       var p=Math.min(1,(t-t0)/dur);
-      window.scrollTo({top:start+dist*easeIO(p),behavior:"instant"});
-      if(p<1)rafId=requestAnimationFrame(step);else scrolling=false;
+      jump(start+dist*easeIO(p));
+      if(p<1)rafId=requestAnimationFrame(step);else{scrolling=false;focusTarget(target);}
     }
     rafId=requestAnimationFrame(step);
   }
@@ -413,7 +530,7 @@ footer a:hover{color:var(--ink)}
     if(!target)return;
     e.preventDefault();
     var y=id==="#haut"?0:Math.max(0,target.getBoundingClientRect().top+window.pageYOffset-90);
-    smoothTo(y);
+    smoothTo(y,target);
     if(history.pushState)history.pushState(null,"",id);
   });
 
@@ -433,13 +550,17 @@ footer a:hover{color:var(--ink)}
     ticking=false;
     var y=window.pageYOffset;
     var max=maxScroll;
+    if(anim&&marqueeEl){
+      var vel=Math.abs(y-prevY); prevY=y;
+      if(vel>1){mqTarget=Math.min(4,1+vel*.12);if(!mqRaf&&!marqueeEl.classList.contains("off"))mqRaf=requestAnimationFrame(mqTick);}
+    }
     var sc=y>24;
     if(sc!==isScrolled){isScrolled=sc;header.classList.toggle("scrolled",sc);}
     /* replie la barre en descendant ; elle se rouvre en haut de page ou par un appui sur le bout qui reste */
     var dy=y-lastY;
     if(y<80){header.classList.remove("hide");lastY=y;}
     else if(Date.now()<lockUntil){lastY=y;}
-    else if(dy>6){header.classList.add("hide");lastY=y;}
+    else if(dy>6){if(holdY<0||y-holdY>60){header.classList.add("hide");holdY=-1;}lastY=y;}
     else if(dy<-6){lastY=y;}
     bar.style.transform="scaleX("+(max>0?Math.min(1,y/max):0).toFixed(4)+")";
     var line=window.innerHeight*.4, cur=-1;
@@ -462,18 +583,60 @@ footer a:hover{color:var(--ink)}
   measure();
   update();
 
-  /* Lueur qui suit la souris sur les cartes */
-  if(window.matchMedia("(pointer:fine)").matches){
-    var pe=null, pRaf=0;
+  /* Souris : lueur et légère inclinaison des cartes, boutons « magnétiques » */
+  if(fine){
+    var pe=null, pRaf=0, tiltCard=null, magBtn=null;
+    var clearTilt=function(c){c.style.removeProperty("--rx");c.style.removeProperty("--ry");};
+    var clearMag=function(b){b.style.removeProperty("--bx");b.style.removeProperty("--by");};
     document.addEventListener("pointermove",function(e){
       pe=e;
       if(pRaf)return;
       pRaf=requestAnimationFrame(function(){
         pRaf=0;
-        var c=pe.target.closest&&pe.target.closest(".card");
-        if(c){var r=c.getBoundingClientRect();c.style.setProperty("--mx",(pe.clientX-r.left)+"px");c.style.setProperty("--my",(pe.clientY-r.top)+"px");}
+        var t=pe.target, c=t.closest&&t.closest(".card"), b=t.closest&&t.closest(".btn");
+        if(c){
+          var r=c.getBoundingClientRect();
+          c.style.setProperty("--mx",(pe.clientX-r.left)+"px");c.style.setProperty("--my",(pe.clientY-r.top)+"px");
+          if(anim&&c.tagName!=="DETAILS"){
+            c.style.setProperty("--rx",((.5-(pe.clientY-r.top)/r.height)*5).toFixed(2)+"deg");
+            c.style.setProperty("--ry",(((pe.clientX-r.left)/r.width-.5)*6).toFixed(2)+"deg");
+          }
+        }
+        var tc=(c&&c.tagName!=="DETAILS")?c:null;
+        if(tiltCard&&tiltCard!==tc)clearTilt(tiltCard);
+        tiltCard=tc;
+        if(b&&anim){
+          var q=b.getBoundingClientRect();
+          b.style.setProperty("--bx",((pe.clientX-q.left-q.width/2)*.16).toFixed(1)+"px");
+          b.style.setProperty("--by",((pe.clientY-q.top-q.height/2)*.28).toFixed(1)+"px");
+        }
+        if(magBtn&&magBtn!==b)clearMag(magBtn);
+        magBtn=b||null;
       });
     },{passive:true});
+    root.addEventListener("mouseleave",function(){
+      if(tiltCard)clearTilt(tiltCard);
+      if(magBtn)clearMag(magBtn);
+      tiltCard=magBtn=null;
+    });
+
+    /* Halo qui suit la souris avec un peu d'inertie */
+    var spot=document.querySelector(".spot");
+    if(spot&&anim){
+      var sx2=0, sy2=0, cx=0, cy=0, seen=false, spRaf=0;
+      var spotLoop=function(){
+        cx+=(sx2-cx)*.12; cy+=(sy2-cy)*.12;
+        spot.style.transform="translate3d("+cx.toFixed(1)+"px,"+cy.toFixed(1)+"px,0)";
+        if(Math.abs(sx2-cx)>.5||Math.abs(sy2-cy)>.5)spRaf=requestAnimationFrame(spotLoop);else spRaf=0;
+      };
+      window.addEventListener("pointermove",function(e){
+        sx2=e.clientX; sy2=e.clientY;
+        if(!seen){seen=true;cx=sx2;cy=sy2;}
+        spot.style.opacity="1";
+        if(!spRaf)spRaf=requestAnimationFrame(spotLoop);
+      },{passive:true});
+      root.addEventListener("mouseleave",function(){spot.style.opacity="0";});
+    }
   }
 
   /* Le logo suit doucement la souris */
@@ -501,22 +664,34 @@ footer a:hover{color:var(--ink)}
 
   /* Apparition progressive au défilement */
   if(root.classList.contains("anim")&&"IntersectionObserver" in window){
-    var sel=".hero .herotext>*,.logobig,section h2,.sectlead,.card,.audience,.about p,.contact>*,.more,section>.row,.marquee";
+    var sel=".hero .herotext>*:not(h1),.logobig,.sectlead,.card,.audience,.about p,.contact>*:not(h2),.more,section>.row,.marquee";
     var io=new IntersectionObserver(function(es){
       es.forEach(function(e){
         if(e.isIntersecting){
           var el=e.target;
           el.classList.add("in");
           io.unobserve(el);
-          setTimeout(function(){el.classList.remove("rv","in");},2600);
+          if(el.classList.contains("rv"))setTimeout(function(){el.classList.remove("rv","in");},2600);
         }
       });
     },{threshold:.12,rootMargin:"0px 0px -6% 0px"});
     [].slice.call(document.querySelectorAll(sel)).forEach(function(el){
       var sibs=[].slice.call(el.parentNode.children).filter(function(c){return c.matches(sel);});
-      el.style.setProperty("--d",Math.min(sibs.indexOf(el),6)*0.09+"s");
+      el.style.setProperty("--d",(Math.min(sibs.indexOf(el),6)*0.09+(el.parentNode.classList.contains("herotext")?.45:0)).toFixed(2)+"s");
       el.classList.add("rv");
       io.observe(el);
+    });
+    /* titres de section : chaque mot est placé dans un masque pour monter un à un */
+    [].slice.call(document.querySelectorAll("section h2")).forEach(function(hd){
+      var words=hd.textContent.trim().split(/\s+/);
+      hd.textContent="";
+      words.forEach(function(w,i){
+        var o=document.createElement("span"); o.className="w"; o.style.setProperty("--i",i);
+        var n=document.createElement("span"); n.textContent=w; o.appendChild(n); hd.appendChild(o);
+        if(i<words.length-1)hd.appendChild(document.createTextNode(" "));
+      });
+      hd.classList.add("split");
+      io.observe(hd);
     });
   }
 })();
